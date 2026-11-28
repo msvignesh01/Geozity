@@ -1,6 +1,6 @@
 # Configuration reference
 
-Current Geozity Globe application, checked against `globe/.env.example`, `.env.example`, and `globe/wrangler.toml`. Root `.env.example` explains where to obtain credentials; `globe/.env.example` lists local Worker settings. Samples deliberately default AI/voice off. They are not a dump of hosted secrets or hosted activation state.
+Checked against `.env.example` and `wrangler.toml`. `.env.example` explains where to obtain credentials and lists local Worker settings. Samples deliberately default AI/voice off. They are not a dump of hosted secrets or hosted activation state.
 
 ## Required server settings
 
@@ -35,7 +35,7 @@ ElevenLabs uses `ELEVENLABS_API_KEY` and optional `ELEVENLABS_VOICE_ID`; absent 
 
 These daily app ceilings are not renewing provider credits. ElevenLabs is on Free with 10,000 monthly credits and paid overages disabled. Sarvam uses its existing prepaid balance; the owner confirmed auto-recharge is off. Both stop when their account balance is exhausted, even if an app counter still has room. All services sharing a provider account draw on that account. Per-visitor safeguards remain enabled. Cloudflare, Vercel, and Supabase retain their provider-enforced Free-plan limits; no paid plan or top-up was enabled.
 
-Recorded hosted shared daily allowances in `globe/wrangler.toml` are 3000 map units, 200 AI calls, 3600 voice seconds, and 10000 spoken characters. Geocoding and POI requests each reserve one map unit; routing reserves baseline leg units plus two conservative margin units. These app units are not an exact provider bill. Per-client limits also apply. Supabase reservations use UTC days; a failed reservation blocks chargeable work. A provider failure may still consume the reserved allowance. These are app safeguards, not a billing guarantee or substitute for account spending controls.
+Recorded hosted shared daily allowances in `wrangler.toml` are 3000 map units, 200 AI calls, 3600 voice seconds, and 10000 spoken characters. Geocoding and POI requests each reserve one map unit; routing reserves baseline leg units plus two conservative margin units. These app units are not an exact provider bill. Per-client limits also apply. Supabase reservations use UTC days; a failed reservation blocks chargeable work. A provider failure may still consume the reserved allowance. These are app safeguards, not a billing guarantee or substitute for account spending controls.
 
 H2 uses the existing map key, budget meter, and signing secret; it adds no database, account, or provider credential. Draft evidence expires after 30 minutes, with 2–5 stops and a 5 km candidate radius. Opening-hour parsing is deliberately limited to supported simple expressions; complex/holiday expressions stay unverified. Voice volume/mute and globe-motion choices remain in page memory and do not alter vendor settings.
 
@@ -45,4 +45,4 @@ The owner approved adult-only initial voice testers. Keep youth access and vendo
 
 ## Deployment ownership
 
-Vercel project `geozity-globe` builds from `globe/` in Vicky's Workspace and is linked to `msvignesh01/Geozity`. The Cloudflare Worker account (`geozity-api`) is explicitly pinned in `globe/wrangler.toml`. See [the operations runbook](operations-runbook.md). Local file edits do not update hosted secrets. Never place credentials in `VITE_` variables, documentation, or Git.
+Vercel project `geozity-globe` builds from the repository root in Vicky's Workspace and is linked to `msvignesh01/Geozity`. The Cloudflare Worker account (`geozity-api`) is explicitly pinned in `wrangler.toml`. See [the operations runbook](operations-runbook.md). Local file edits do not update hosted secrets. Never place credentials in `VITE_` variables, documentation, or Git.

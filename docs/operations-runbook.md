@@ -1,16 +1,16 @@
 # Operations runbook
 
-Checked against the signed-in Vercel dashboard (16 November 2026) and repository configuration. The deployed scope is Version 1 for the hackathon, with Jessica/Sarah voice-choice and higher free-use ceilings merged in `dd34747`. H2/H3 outing and expanded motion/voice controls are maintained in `globe/` on `main` and require a matching Cloudflare Worker deployment. See [the verification record](verification.md) for remaining release gates.
+Checked against the signed-in Vercel dashboard (16 November 2026) and repository configuration. The deployed scope is Version 1 for the hackathon, with Jessica/Sarah voice-choice and higher free-use ceilings merged in `dd34747`. H2/H3 outing and expanded motion/voice controls are maintained on `main` and require a matching Cloudflare Worker deployment. See [the verification record](verification.md) for remaining release gates.
 
 ## Hosting inventory
 
-| Vercel project | Website                          | Build folder | API destination                       | Purpose                             |
-| -------------- | -------------------------------- | ------------ | ------------------------------------- | ----------------------------------- |
-| geozity-globe  | https://geozity-globe.vercel.app | globe/       | geozity-api.geozity-globe.workers.dev | Geozity globe, search, and voice UI |
+| Vercel project | Website                          | Root directory  | API destination                       | Purpose                             |
+| -------------- | -------------------------------- | --------------- | ------------------------------------- | ----------------------------------- |
+| geozity-globe  | https://geozity-globe.vercel.app | `.` (repo root) | geozity-api.geozity-globe.workers.dev | Geozity globe, search, and voice UI |
 
 `geozity-globe` runs in Vicky's Workspace (Hobby), signed in as `msvignesh01`, connected to `msvignesh01/Geozity` on `main`, and uses Node 24.
 
-The Cloudflare Worker is `geozity-api` in the Vignesh Cloudflare account pinned in `globe/wrangler.toml`. Its browser-origin setting is `https://geozity-globe.vercel.app`. The website forwards `/api` requests; its direct Worker URL is an API, not a separate website. Any legacy external Vercel/Render projects are outside this cleaned repository and must be managed directly in their dashboards if no longer needed.
+The Cloudflare Worker is `geozity-api` in the Vignesh Cloudflare account pinned in `wrangler.toml`. Its browser-origin setting is `https://geozity-globe.vercel.app`. The website forwards `/api` requests; its direct Worker URL is an API, not a separate website. Any legacy external Vercel/Render projects are outside this cleaned repository and must be managed directly in their dashboards if no longer needed.
 
 ## First checks
 
@@ -35,13 +35,13 @@ The Cloudflare Worker is `geozity-api` in the Vignesh Cloudflare account pinned 
 | VOICE_CONFIGURATION / VOICE_TIMEOUT    | Check account model access or provider availability. Do not silently substitute models or spend more.                                           |
 | Map does not render                    | Check WebGL/browser support and OpenFreeMap tile access; the list should remain usable. Use the map retry control.                               |
 
-Recorded daily shared caps in `globe/wrangler.toml`: 3000 map reservation units, 200 AI calls, 3600 voice seconds, and 10000 spoken characters. Routing can reserve several map units per call. These limit app reservations, not all provider-account usage or exact billing credits. Direct verification scripts bypass application reservations and consume credits. Never use them to work around an exhausted app allowance or run them as a retry loop.
+Recorded daily shared caps in `wrangler.toml`: 3000 map reservation units, 200 AI calls, 3600 voice seconds, and 10000 spoken characters. Routing can reserve several map units per call. These limit app reservations, not all provider-account usage or exact billing credits. Direct verification scripts bypass application reservations and consume credits. Never use them to work around an exhausted app allowance or run them as a retry loop.
 
-Rewriting or pushing `main` triggers the `geozity-globe` Vercel website build, but it does not deploy the separately hosted Cloudflare Worker. `globe/vercel.json` forwards `/api/*` to that Worker. Do not treat a green website build as a matching frontend/backend release. An approved release must deploy the compatible Worker (`pnpm --dir globe run deploy:api`) and verify search, outing edits, origin handling, and voice together.
+Rewriting or pushing `main` triggers the `geozity-globe` Vercel website build, but it does not deploy the separately hosted Cloudflare Worker. `vercel.json` forwards `/api/*` to that Worker. Do not treat a green website build as a matching frontend/backend release. An approved release must deploy the compatible Worker (`pnpm run deploy:api`) and verify search, outing edits, origin handling, and voice together.
 
 ## Observability and recovery
 
-For local Worker packaging checks, run `pnpm exec wrangler deploy --config wrangler.toml --dry-run --outdir .wrangler/horizons-dry-run` inside `globe/`. The explicit config avoids stale Vite-generated deployment redirection. A successful dry-run checks packaging only and does not prove remote startup or authorize deployment.
+For local Worker packaging checks, run `pnpm exec wrangler deploy --config wrangler.toml --dry-run --outdir .wrangler/horizons-dry-run` from the repository root. The explicit config avoids stale Vite-generated deployment redirection. A successful dry-run checks packaging only and does not prove remote startup or authorize deployment.
 
 Cloudflare observability is enabled. API logs include request ID, method, status, duration, and stable error codes; budget/provider/AI warnings identify fallback or reservation failure. Correlate using request IDs and times. Do not log secret values, questions, precise coordinates, context tokens, or recordings. Never disable storage or substitute fake results to restore apparent success.
 

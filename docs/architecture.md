@@ -4,8 +4,8 @@ Deployed Version 1 scope, checked 16 November 2026. The deployed app searches pu
 
 ## Application flow
 
-1. Vercel project `geozity-globe` builds the React 19 / TypeScript website in `globe/` using Vite. MapLibre renders the globe, map, and numbered pins with OpenFreeMap tiles.
-2. The browser calls same-origin `/api` routes. `globe/vercel.json` forwards those requests to the `geozity-api` Cloudflare Worker. No provider credentials are bundled into the website.
+1. Vercel project `geozity-globe` builds the React 19 / TypeScript website from the repository root using Vite. MapLibre renders the globe, map, and numbered pins with OpenFreeMap tiles.
+2. The browser calls same-origin `/api` routes. `vercel.json` forwards those requests to the `geozity-api` Cloudflare Worker. No provider credentials are bundled into the website.
 3. Hono validates requests with Zod. A signed anonymous session cookie and signed, session-bound search context protect continuity. This is not a user login or an account permission system. Browser-origin checks restrict `POST` requests; they do not make a public endpoint private.
 4. Geoapify resolves locations and returns real place records. Results are filtered by category and radius, deduplicated, sorted by straight-line distance, and limited to ten. At most three tagged results receive optional Wikipedia/Wikidata enrichment. Missing articles or hours remain missing.
 5. Direct Sarvam intent interpretation handles additional phrasing when enabled. Explicit deterministic matches take precedence; AI never invents place records. AI failure falls back to deterministic interpretation.

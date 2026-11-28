@@ -1,8 +1,8 @@
 # Geozity interface gallery
 
-These screenshots illustrate the Geozity Globe interface (`globe/`) during Version 1 verification. They show interface states, not proof that every local outing/voice feature or live release gate is complete.
+These screenshots illustrate the Geozity Globe interface during Version 1 verification. They show interface states, not proof that every local outing/voice feature or live release gate is complete.
 
-**Deployed checkpoint: Version 1 for the hackathon.** Local H2 outing planning and H3 voice/motion work are maintained in `globe/` on `main` and require a matching Cloudflare Worker deployment and live/human acceptance before release.
+**Deployed checkpoint: Version 1 for the hackathon.** Local H2 outing planning and H3 voice/motion work are maintained on `main` and require a matching Cloudflare Worker deployment and live/human acceptance before release.
 
 ## Geozity exploration and place details
 

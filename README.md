@@ -4,7 +4,7 @@ Ask for nearby hospitals, parks, cafes, restaurants, pharmacies, museums, attrac
 
 ## Geozity product overview
 
-The deployed checkpoint is **Version 1 for the hackathon** (the globe, live place search, place details, and optional voice). Outing drafting (`Plan an outing`) and expanded voice/motion controls are implemented in `globe/` on `main` and remain separate from the earlier deployed Worker until a coordinated Worker release is published.
+The deployed checkpoint is **Version 1 for the hackathon** (the globe, live place search, place details, and optional voice). Outing drafting (`Plan an outing`) and expanded voice/motion controls are implemented on `main` and remain separate from the earlier deployed Worker until a coordinated Worker release is published.
 
 | Geozity cafe search summary with pins | Cafe details and voice controls |
 | -------------------------------------- | ------------------------------- |
@@ -14,24 +14,23 @@ See [the interface gallery](PRODUCT_PROGRESSION.md) or [open the live preview](h
 
 ## Application architecture
 
-The application lives in `globe/`: a React 19 + MapLibre website hosted on Vercel, a Hono + Zod API running as a Cloudflare Worker, Supabase usage protection (`geozity_reserve_usage`), live Geoapify places, optional Wikipedia/Wikidata details, and direct Sarvam/ElevenLabs voice. Voice transcripts are reviewed before search; answers currently use English.
+The repository hosts a React 19 + MapLibre website on Vercel, a Hono + Zod API running as a Cloudflare Worker, Supabase usage protection (`geozity_reserve_usage`), live Geoapify places, optional Wikipedia/Wikidata details, and direct Sarvam/ElevenLabs voice. Voice transcripts are reviewed before search; answers currently use English.
 
 From the repository root, prepare only missing credentials in `.env.local` using `.env.example`, then run:
 
 ```powershell
-Set-Location globe
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
 Open `http://127.0.0.1:8780/`. Supabase's usage function must already be initialized in the intended project. Local use consumes real provider and database capacity. AI and voice default off in sample configurations; keys alone do not enable them. See [setup](docs/developer-setup.md) and [configuration](docs/configuration.md).
 
-Inside `globe/`, repeatable checks are `pnpm test`, `pnpm typecheck`, `pnpm format:check`, and `pnpm build`. Live checks (`pnpm test:live`, `pnpm test:ai:live`, `pnpm test:voice:live`) are separate and consume provider capacity. [Verification](docs/verification.md) records verified checks alongside pending physical-device and human-voice acceptance gates.
+From the repository root, repeatable checks are `pnpm test`, `pnpm typecheck`, `pnpm format:check`, and `pnpm build`. Live checks (`pnpm test:live`, `pnpm test:ai:live`, `pnpm test:voice:live`) are separate and consume provider capacity. [Verification](docs/verification.md) records verified checks alongside pending physical-device and human-voice acceptance gates.
 
 ### Hosting summary
 
-| Vercel project  | Folder   | Website                                            | Server     |
-| --------------- | -------- | -------------------------------------------------- | ---------- |
-| `geozity-globe` | `globe/` | [Geozity Globe](https://geozity-globe.vercel.app)  | Cloudflare |
+| Vercel project  | Root directory | Website                                           | Server     |
+| --------------- | -------------- | ------------------------------------------------- | ---------- |
+| `geozity-globe` | `.` (repo root)| [Geozity Globe](https://geozity-globe.vercel.app) | Cloudflare |
 
 See the [documentation index](docs/index.md), [user guide](docs/user-guide.md), [API reference](docs/api-reference.md), and [operations runbook](docs/operations-runbook.md).

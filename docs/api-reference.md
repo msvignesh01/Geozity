@@ -1,6 +1,6 @@
 # API reference
 
-Globe API source on `main`, checked against `globe/src/server/app.ts` and the search/outing/voice domain contracts. Outing routes require the matching Worker release; a source push alone does not deploy that API. The website calls same-origin `/api` through Vercel; direct Worker origin is `https://geozity-api.geozity-globe.workers.dev`. Local website/API is `http://127.0.0.1:8780`.
+Globe API source on `main`, checked against `src/server/app.ts` and the search/outing/voice domain contracts. Outing routes require the matching Worker release; a source push alone does not deploy that API. The website calls same-origin `/api` through Vercel; direct Worker origin is `https://geozity-api.geozity-globe.workers.dev`. Local website/API is `http://127.0.0.1:8780`.
 
 ## Access and safety
 
@@ -42,7 +42,7 @@ Locations contain `label`, `lat`, and `lon`. Each place contains `id`, `rank`, `
 
 ## Outing endpoints (pending matching Worker release)
 
-`POST /api/outing/create` accepts a UUID `requestId`, validated `input`, and optional `choiceToken`. Input requires `area`, `occasion`, `localStart`, an IANA timezone, `groupSize` (1–20), `transport` (`walk`, `bicycle`, `drive`), `durationMinutes` (30–720), nullable `budget`, `requirements`, `preferences`, and 2–5 category/dwell-minute stops. Requirements and budget distinguish `must` from `prefer`. Medical categories are excluded from outing stops. See `globe/src/domain/outing.ts` for the strict contract.
+`POST /api/outing/create` accepts a UUID `requestId`, validated `input`, and optional `choiceToken`. Input requires `area`, `occasion`, `localStart`, an IANA timezone, `groupSize` (1–20), `transport` (`walk`, `bicycle`, `drive`), `durationMinutes` (30–720), nullable `budget`, `requirements`, `preferences`, and 2–5 category/dwell-minute stops. Requirements and budget distinguish `must` from `prefer`. Medical categories are excluded from outing stops. See `src/domain/outing.ts` for the strict contract.
 
 `POST /api/outing/edit` accepts UUID `requestId`, signed `planToken`, `stopId`, and `action` (`replace` or `remove`). Draft tokens are session-bound and expire after 30 minutes; edits do not extend evidence expiry. Minimum remaining stops is two. Neither endpoint stores plans. Maximum request body is 120000 bytes. They share the existing session, origin, budget, and 20-second provider deadline protections.
 
