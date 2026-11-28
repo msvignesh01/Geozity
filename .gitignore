@@ -1,14 +1,9 @@
 .env
 .env.*
 !.env.example
-backend/.venv/
-**/__pycache__/
-.pytest_cache/
-frontend/node_modules/
-frontend/dist/
 verification/*.log
 
-# Existing local documents only; future documentation remains trackable.
+# Local-only documents and verification artifacts; future docs remain trackable.
 /README.md
 /BROWSER_CHECKS.md
 /PROJECT_MAP.md
@@ -21,7 +16,7 @@ verification/*.log
 /.deployment/
 .vercel/
 
-# Isolated Option B app: dependencies, generated files, and local credentials.
+# Geozity Globe: dependencies, generated files, and local credentials.
 /globe/node_modules/
 /globe/dist/
 /globe/.wrangler/
