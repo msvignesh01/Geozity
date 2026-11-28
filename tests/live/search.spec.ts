@@ -15,7 +15,7 @@ let env: Env;
 const evidence: { question: string; status: string; count: number }[] = [];
 beforeAll(async () => {
   const root = parseEnv(
-    await readFile(new URL("../../../.env.local", import.meta.url), "utf8"),
+    await readFile(new URL("../../.env.local", import.meta.url), "utf8"),
   );
   if (!root.GEOAPIFY_API_KEY)
     throw new Error("Live verification requires the root GEOAPIFY_API_KEY.");
@@ -80,10 +80,10 @@ afterAll(async () => {
     );
   await db.close();
   const report = new URL(
-    "../../../.deployment/globe-live-runs.json",
+    "../../.deployment/globe-live-runs.json",
     import.meta.url,
   );
-  await mkdir(new URL("../../../.deployment/", import.meta.url), {
+  await mkdir(new URL("../../.deployment/", import.meta.url), {
     recursive: true,
   });
   const previous: unknown = JSON.parse(

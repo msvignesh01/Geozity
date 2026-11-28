@@ -3,8 +3,8 @@ import { parseEnv } from "node:util";
 
 export async function localEnv() {
   const settings = {};
-  // Explicit root values win; empty root entries must not hide the CLI's key.
-  for (const file of ["../.dev.vars", "../.env.local", "../../.env.local"]) {
+  // Explicit .env.local overrides .dev.vars when both define a setting.
+  for (const file of ["../.dev.vars", "../.env.local"]) {
     try {
       const parsed = parseEnv(
         await readFile(new URL(file, import.meta.url), "utf8"),

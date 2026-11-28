@@ -59,11 +59,11 @@ for (const provider of ["sarvam", "elevenlabs"]) {
         bytes: audio.byteLength,
       }),
     );
-    await mkdir(new URL("../../.deployment/voice/", import.meta.url), {
+    await mkdir(new URL("../.deployment/voice/", import.meta.url), {
       recursive: true,
     });
     await writeFile(
-      new URL(`../../.deployment/voice/${provider}.mp3`, import.meta.url),
+      new URL(`../.deployment/voice/${provider}.mp3`, import.meta.url),
       new Uint8Array(audio),
     );
     const transcript = sdk
@@ -109,11 +109,11 @@ for (const provider of ["sarvam", "elevenlabs"]) {
     });
   }
 }
-await mkdir(new URL("../../.deployment/", import.meta.url), {
+await mkdir(new URL("../.deployment/", import.meta.url), {
   recursive: true,
 });
 await writeFile(
-  new URL("../../.deployment/voice-smoke.json", import.meta.url),
+  new URL("../.deployment/voice-smoke.json", import.meta.url),
   JSON.stringify(
     {
       at: new Date().toISOString(),

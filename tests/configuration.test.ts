@@ -4,7 +4,7 @@ import { expect, it } from "vitest";
 
 it("root setup example has no duplicate keys and leaves spending features off", async () => {
   const text = await readFile(
-    new URL("../../.env.example", import.meta.url),
+    new URL("../.env.example", import.meta.url),
     "utf8",
   );
   const keys = [...text.matchAll(/^([A-Za-z_][A-Za-z0-9_]*)=/gm)].map(
