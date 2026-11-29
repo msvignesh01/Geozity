@@ -1,6 +1,6 @@
 # Using Geozity
 
-Open [Geozity Globe](https://geozity-globe.vercel.app). The Version 1 hackathon scope is finding places and reading their details, with optional voice. There is no sign-in requirement.
+Open [Geozity Globe](https://geozity-globe.vercel.app). You can search public places, build multi-stop outing drafts, and optionally use voice input or spoken English replies without signing in.
 
 1. Choose **Parks in Bengaluru**, or type `Cafes in Yeshwanthpur, Bengaluru` and choose **Find places**.
 2. If asked which location you mean, select the matching location. Broad states/countries need a city or neighborhood.
@@ -27,12 +27,12 @@ When enabled, choose **Indian / mixed languages · Sarvam** or **English / inter
 
 An empty result is different from an outage. Check the area/category if no matches appear. Follow an error's retry guidance; an exhausted daily allowance needs time to reset, not repeated clicks. If the map cannot load, use the available result list and retry the map control.
 
-Place hours and map records may be incomplete or outdated. Hospitals/pharmacies carry a medical caution; contact local emergency services for an emergency. The deployed app does not verify availability, accept bookings, or plan routes/outings. There are no saved favorites, accounts, friend rooms, or public plans. Physical-phone and human voice acceptance remains pending.
+Place hours and map records may be incomplete or outdated. Hospitals/pharmacies carry a medical caution; contact local emergency services for an emergency. Geozity does not verify live availability or accept bookings. There are no saved favorites, accounts, friend rooms, or public plans. Physical-phone and human voice acceptance remains pending.
 
-## Outing planner and expanded voice/motion controls
+## Outing planner and voice/motion controls
 
 Choose **Plan an outing** in the app. Confirm the area, occasion, local start and timezone, people, transport, available time, and two to five requested stops. Budget, dietary/access needs, and other preferences can be set in the same form. A description or editable voice transcript can fill recognized details; review them before choosing **Build my outing**. Relative dates are not guessed.
 
 Each draft shows actual retrieved places, visit lengths, route estimates, listed-hour checks, and unresolved facts. Hard budgets cannot pass without reliable costs. Complex hours remain unverified, and dietary/access tags do not guarantee allergy safety or route accessibility. Replace or remove one stop to keep the unaffected choices. **Start fresh** clears the draft; refreshing loses it, and signed evidence expires after 30 minutes. There is no saving or booking.
 
-For voice, choose a service and consent. Hold to talk using pointer, Space, or Enter, then release; **Record question** remains the click-start alternative. Cancel discards a recording/upload. Transcripts remain editable before search/planning. Optional AI replies have shared stop, mute, and volume controls; **Pause globe motion** stops globe motion. Initial voice testers must be adults. These flows have controlled browser coverage, not full live-routing or human-voice acceptance. Their source is maintained on `main`; public behavior depends on a matching website and Worker release.
+For voice, choose a service and consent. Hold to talk using pointer, Space, or Enter, then release; **Record question** remains the click-start alternative. Cancel discards a recording/upload. Transcripts remain editable before search/planning. Optional AI replies have shared stop, mute, and volume controls; **Pause globe motion** stops globe motion. Initial voice testers must be adults. These flows have controlled browser coverage and live search/endpoint checks, with physical-device and human-voice acceptance pending.

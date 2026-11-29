@@ -1,6 +1,6 @@
 # Architecture
 
-Deployed Version 1 scope, checked 16 November 2026. The deployed app searches public places; local H2/H3 work adds outing drafts and expanded voice/motion controls. Neither version books visits or verifies live availability.
+Geozity searches public places, plans multi-stop outing drafts, and supports optional voice input and English speech replies. It does not book visits or verify live business availability.
 
 ## Application flow
 

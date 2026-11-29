@@ -8,5 +8,4 @@ playwright-report/
 tests/
 supabase/
 .deployment/
-verification/
 brainstorm/

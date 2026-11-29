@@ -4,7 +4,7 @@ Ask for nearby hospitals, parks, cafes, restaurants, pharmacies, museums, attrac
 
 ## Geozity product overview
 
-The deployed checkpoint is **Version 1 for the hackathon** (the globe, live place search, place details, and optional voice). Outing drafting (`Plan an outing`) and expanded voice/motion controls are implemented on `main` and remain separate from the earlier deployed Worker until a coordinated Worker release is published.
+The deployed application includes the interactive 3D globe, live place search, place details, optional Sarvam/ElevenLabs voice (including Jessica/Sarah selection), and the **Plan an outing** multi-stop draft planner (`geozity-api` Worker `a69e010e`). Pushing website updates to `main` triggers Vercel builds automatically; backend Worker changes are published separately via `pnpm run deploy:api`.
 
 | Geozity cafe search summary with pins | Cafe details and voice controls |
 | -------------------------------------- | ------------------------------- |

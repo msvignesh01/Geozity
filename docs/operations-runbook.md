@@ -1,6 +1,6 @@
 # Operations runbook
 
-Checked against the signed-in Vercel dashboard (16 November 2026) and repository configuration. The deployed scope is Version 1 for the hackathon, with Jessica/Sarah voice-choice and higher free-use ceilings merged in `dd34747`. H2/H3 outing and expanded motion/voice controls are maintained on `main` and require a matching Cloudflare Worker deployment. See [the verification record](verification.md) for remaining release gates.
+Checked against the active Vercel (`geozity-globe`), Cloudflare Worker (`geozity-api`), and Supabase state on 29 November 2026. Worker version `a69e010e-1bc2-4376-a17e-8b0d9c076c4d` is deployed in sync with `main` (including search, outing routes, and Jessica/Sarah voice choice). See [the verification record](verification.md) for remaining human/device release gates.
 
 ## Hosting inventory
 
@@ -10,7 +10,7 @@ Checked against the signed-in Vercel dashboard (16 November 2026) and repository
 
 `geozity-globe` runs in Vicky's Workspace (Hobby), signed in as `msvignesh01`, connected to `msvignesh01/Geozity` on `main`, and uses Node 24.
 
-The Cloudflare Worker is `geozity-api` in the Vignesh Cloudflare account pinned in `wrangler.toml`. Its browser-origin setting is `https://geozity-globe.vercel.app`. The website forwards `/api` requests; its direct Worker URL is an API, not a separate website. Any legacy external Vercel/Render projects are outside this cleaned repository and must be managed directly in their dashboards if no longer needed.
+The Cloudflare Worker is `geozity-api` in the Vignesh Cloudflare account pinned in `wrangler.toml`. Its browser-origin setting is `https://geozity-globe.vercel.app`. The website forwards `/api` requests; its direct Worker URL is an API, not a separate website.
 
 ## First checks
 

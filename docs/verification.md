@@ -1,6 +1,6 @@
 # Verification context
 
-Current work covers H1, H2, H3, and ElevenLabs reply-voice selection on `main`. The initial deployed hackathon checkpoint is on GitHub `main` (`90c3c42`), followed by H1–H3, voice-choice, V1 cleanup, and root-layout commits (`686bf3e`, `dd34747`, `47289d6`, `c6a1c49`). Live Worker deployments are tracked separately from website source pushes.
+Current work covers H1, H2, H3, and ElevenLabs reply-voice selection on `main`. The Cloudflare Worker (`geozity-api`, version `a69e010e-1bc2-4376-a17e-8b0d9c076c4d`) and Vercel frontend (`geozity-globe`) are deployed from the root repository on `main`. Live Worker deployments use `pnpm run deploy:api` separately from website source pushes.
 
 Previously recorded checks in this repository: 66 unit/integration tests, typecheck, formatting, and build passed after the Wikipedia enrichment correction. An earlier checkpoint recorded 16 controlled desktop/mobile browser cases; three fresh-connection live rehearsals recorded 30/30 search checks; both voice providers passed synthesized-audio/transcription checks. A subsequent live Bengaluru park search included Cubbon Park's Wikipedia summary. These are dated results, not claims that all live checks were rerun during repository cleanup.
 
@@ -8,11 +8,11 @@ Local evidence artifacts live in ignored `.deployment/release-verification.json`
 
 Pending release gates: physical-phone behavior, first-time human usability, actual human accents/noisy mixed speech, production load, and wider privacy/license acceptance. Controlled mobile viewports and synthetic microphone audio do not resolve those gaps. No full production readiness or full H1/H3 roadmap acceptance is claimed. H4–H6 remain outside this work.
 
-## Version 1 continuation checks — 16 November 2026
+## Earlier checkpoint checks — 16 November 2026
 
 At source commit `f30df9f`, all 66 unit/integration tests, TypeScript, formatting, and the production build passed. All 16 existing controlled browser cases plus two daily-quota recovery cases passed at desktop and 360 px mobile widths using controlled API replies.
 
-The subsequent Version 1 draft-preservation fix kept submitted text after a failed search and preserved a newer question typed while a previous search was pending, passing 66 unit/integration tests and 20 controlled desktop/mobile browser cases.
+A subsequent draft-preservation fix kept submitted text after a failed search and preserved a newer question typed while a previous search was pending, passing 66 unit/integration tests and 20 controlled desktop/mobile browser cases.
 
 ## Resumed H2/H3 implementation
 
@@ -30,6 +30,6 @@ Voice adds hold/release with pointer or keyboard, the click-start alternative, r
 | H2 planner and edits          | Implemented; at least 20 constraint/timezone scenarios plus API and browser coverage pass                                                                                                   | Real mode-specific routing quality/latency, actual provider cost per useful plan within an owner-agreed target, and controlled human testing                             |
 | H3 voice/personality controls | Implemented; existing providers, hold/click/keyboard recording, voice choice, editable transcripts, cancel/stop/mute/volume, and reduced/user-controlled motion pass controlled checks        | Adult human accent/noise transcription accuracy, physical-phone behavior, and account-specific vendor retention confirmation; any youth release remains a separate review |
 
-## Pre-publication & root-layout checks — 29 November 2026
+## Root layout & live service checks — 29 November 2026
 
-Following removal of legacy V1 files (`47289d6`) and moving Geozity Globe to the repository root (`c6a1c49`), verification from the repository root passed all 110 unit/integration tests (8 test files), TypeScript (`tsc --noEmit`), Prettier formatting check, Vite production build, and `wrangler deploy --config wrangler.toml --dry-run` (570.97 KiB / 131.72 KiB gzip), confirming the root repository remains self-contained and buildable. See [developer setup](developer-setup.md) for repeatable and opt-in live commands.
+Following cleanup and moving Geozity Globe to the repository root (`c6a1c49`, `8504e86`), verification from the repository root passed all 110 unit/integration tests (8 test files), TypeScript (`tsc --noEmit`), Prettier formatting check, Vite production build, and `wrangler deploy --config wrangler.toml --dry-run` (570.97 KiB / 131.72 KiB gzip). After uploading Worker secrets and deploying `geozity-api` (`a69e010e-1bc2-4376-a17e-8b0d9c076c4d`), live checks on `https://geozity-globe.vercel.app` passed `/api/health` (`200`, `aiMode: "configured"`), `/api/config` (`200`, `elevenlabs` and `sarvam` enabled), `POST /api/location/search` (`Parks in Bengaluru` → `200 ready`, 10 places with Wikipedia summary), and `POST /api/outing/create` contract check (`400 INVALID_INPUT` instead of `404`). See [developer setup](developer-setup.md) for repeatable and opt-in live commands.

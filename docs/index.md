@@ -2,7 +2,7 @@
 
 Updated against the Geozity Globe source on `main`. Hosting observations below are dated separately from local tests.
 
-The deployed checkpoint is Version 1 for the hackathon. This branch implements H1 fixes, H2 outing drafts, and H3 voice/motion controls (including ElevenLabs Jessica/Sarah reply-voice choice). It is not a full production release or a claim that all live/human acceptance gates have passed. H4–H6 remain outside this work.
+Geozity Globe (`geozity-globe` on Vercel + `geozity-api` Cloudflare Worker `a69e010e`) delivers live place search, outing drafts, and optional Sarvam/ElevenLabs voice controls (including Jessica/Sarah reply-voice choice). Automated and live endpoint checks are recorded separately from pending physical-device and human-voice acceptance gates. H4–H6 remain outside this work.
 
 - [User guide](user-guide.md): search, location, voice, and limitations.
 - [Developer setup](developer-setup.md): local startup, credentials, and test commands.

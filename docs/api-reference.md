@@ -40,7 +40,7 @@ Response variants:
 
 Locations contain `label`, `lat`, and `lon`. Each place contains `id`, `rank`, `name`, `category`, `lat`, `lon`, `address`, `openingHours`, `distanceMeters`, `distanceLabel`, `osmUrl`, `wikiSummary`, `wikiUrl`, and `retrievedAt` (UTC timestamp). Address/hours/article fields can be `null`. Category is `hospital`, `park`, `cafe`, `restaurant`, `pharmacy`, `museum`, `attraction`, `library`, or `supermarket`. Distances are straight-line. Unsupported requests return `failed` with `UNSUPPORTED_CATEGORY`; do not infer success from HTTP 200 alone. Provider/cache status is explicit; current successful searches return `cached=false`.
 
-## Outing endpoints (pending matching Worker release)
+## Outing endpoints
 
 `POST /api/outing/create` accepts a UUID `requestId`, validated `input`, and optional `choiceToken`. Input requires `area`, `occasion`, `localStart`, an IANA timezone, `groupSize` (1–20), `transport` (`walk`, `bicycle`, `drive`), `durationMinutes` (30–720), nullable `budget`, `requirements`, `preferences`, and 2–5 category/dwell-minute stops. Requirements and budget distinguish `must` from `prefer`. Medical categories are excluded from outing stops. See `src/domain/outing.ts` for the strict contract.
 
